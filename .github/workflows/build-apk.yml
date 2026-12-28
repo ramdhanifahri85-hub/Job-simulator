@@ -1,9 +1,9 @@
-name: Build Job Simulator APK
+name: Build Daily Worker APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 permissions:
   contents: read
@@ -11,14 +11,15 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Extract project
+      - name: Extract Daily Worker project
         run: |
           mkdir project
-          unzip job-simulator-android.zip -d project
+          unzip daily-worker-android-project.zip -d project
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -39,6 +40,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Job-Simulator-debug-apk
+          name: Daily-Worker-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
